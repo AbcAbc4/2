@@ -1,0 +1,32 @@
+import time
+import os
+import matplotlib
+from PIL import Image
+matplotlib.use('Agg')   # fuerza un backend compatible
+import matplotlib.pyplot as plt
+def fibonacci(n):
+	index = 2
+	n1 = 0
+	n2 = 1
+	while(index < n):
+		placeholder = n2
+		n2 += n1
+		n1 = placeholder
+		index += 1
+
+inputs = [5000 * i for i in range(20)]
+tiempos = []
+
+for n in inputs:
+    start = time.perf_counter()
+    fibonacci(n)
+    end = time.perf_counter()
+    tiempos.append(end - start)
+print(tiempos)
+
+plt.plot(inputs, tiempos, marker='o')
+plt.xlabel("Tamaño del input")
+plt.ylabel("Tiempo (s)")
+plt.title("Tiempo de ejecución vs tamaño de input")
+plt.grid(True)
+plt.show()
